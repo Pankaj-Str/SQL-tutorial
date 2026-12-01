@@ -117,8 +117,17 @@ select * from customers where customername like "%Gift%";
 select * from customers limit 5;
 
 -- order by
+use classicmodels;
+select * from customers order by creditlimit asc;
+select * from customers order by creditlimit desc;
 -- group by
+select country from customers group by country;
+-- count total country
+select count(country) from customers;
+-- count country group 
+select country , count(country) as total_count from customers group by country;
 -- distinct keyword
+select distinct country from customers;
 -- Constraints
 -- join
 -- unions claus
