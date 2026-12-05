@@ -128,9 +128,34 @@ select count(country) from customers;
 select country , count(country) as total_count from customers group by country;
 -- distinct keyword
 select distinct country from customers;
--- Constraints
+-- Constraints (keys) -Date 05 - 12 - 2026
+
+create database cwpc99;
+use cwpc99;
+
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    city VARCHAR(50)
+);
+
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    OrderDate DATE,
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+select * from customers;
+select * from orders;
+insert into customers values(1,'prachi','mumbai');
+
+INSERT INTO Orders (OrderID, CustomerID, OrderDate)
+VALUES(101, 1, '2023-01-15');
+
+
 -- join
--- unions claus
+-- unions claus 
 -- truncate table 
 -- having 
 -- view 
