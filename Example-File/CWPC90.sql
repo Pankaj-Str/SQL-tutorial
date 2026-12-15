@@ -154,8 +154,71 @@ INSERT INTO Orders (OrderID, CustomerID, OrderDate)
 VALUES(101, 1, '2023-01-15');
 
 
+-- Date - 15 -12 - 2025
 -- join
+
+create database prilearn01;
+use prilearn01;
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    city VARCHAR(50),
+    LastName VARCHAR(50),
+    Email VARCHAR(100)
+);
+
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    OrderDate DATE,
+    TotalAmount DECIMAL(10, 2)
+);
+
+INSERT INTO Customers (CustomerID, city, LastName, Email)
+VALUES
+    (1, 'Pankaj', 'mumbai', 'pankaj@codeswithpankaj.com'),
+    (2, 'Nishant', 'pune', 'nishant@codeswithpankaj.com'),
+    (3, 'Kiran', 'surat', 'kiran@codeswithpankaj.com'),
+    (4, 'Tanvi', 'bhuj', 'tanvi@codeswithpankaj.com'),
+    (5, 'Kritek', 'jaipur', 'kritek@codeswithpankaj.com');
+
+INSERT INTO Orders (OrderID, CustomerID, OrderDate, TotalAmount)
+VALUES
+    (101, 1, '2023-01-15', 250.00),
+    (102, 2, '2023-02-20', 120.50),
+    (105, 5, '2023-03-10', 320.75),
+    (107, 7, '2023-05-12', 210.00);
+    
+    
+-- left join 
+
+select * from customers;
+select * from orders;
+-- left join 
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers left join orders on customers.customerid = orders.customerid; 
+
+-- right join  
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers right join orders on customers.customerid = orders.customerid; 
+
+-- inner join
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers inner join orders on customers.customerid = orders.customerid; 
+
+-- full join 
+
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers left join orders on customers.customerid = orders.customerid
+union
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers right join orders on customers.customerid = orders.customerid; 
+
+
 -- unions claus 
+-- truncate table 
+-- having 
+-- view 
+-- useful function
 -- truncate table 
 -- having 
 -- view 
