@@ -214,12 +214,27 @@ select customers.city,customers.email, orders.orderid , orders.totalamount
 from customers right join orders on customers.customerid = orders.customerid; 
 
 
--- unions claus 
 -- truncate table 
+use prilearn01;
+select * from customers;
+truncate table customers;
 -- having 
 -- view 
+create view join_data as 
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers left join orders on customers.customerid = orders.customerid
+union
+select customers.city,customers.email, orders.orderid , orders.totalamount
+from customers right join orders on customers.customerid = orders.customerid; 
+-- call views
+select * from join_data;
+
 -- useful function
--- truncate table 
--- having 
--- view 
--- useful function
+
+use classicmodels;
+select * from customers;
+-- create a group with condition 
+select country , count(country) as count_country
+from customers group by country having count(country) > 5;
+
+SELECT CURDATE();
